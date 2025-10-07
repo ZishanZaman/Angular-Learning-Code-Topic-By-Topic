@@ -1,3 +1,18 @@
 import { Routes } from '@angular/router';
-
-export const routes: Routes = [];
+import { NgClass1 } from './ng-class1/ng-class1';
+import { FridayNight } from './friday-night/friday-night';
+import { Textboxvalues } from './textboxvalues/textboxvalues';
+import { IncreamentC } from './increament-c/increament-c';
+import { DataBinding } from './data-binding/data-binding';
+import { StaturcalDirc } from './staturcal-dirc/staturcal-dirc';
+export const routes: Routes = [
+  { path: 'staturcaldirc', component: StaturcalDirc },
+  { path: 'databinding', component: DataBinding },
+  { path: 'increamentc', component: IncreamentC },
+  { path: 'textboxvalues', component: Textboxvalues },
+  {
+    path: 'friday-night',
+    component: FridayNight,
+  },
+  { path: 'NgClass1', component: NgClass1 },
+];
