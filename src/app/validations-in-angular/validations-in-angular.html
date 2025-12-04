@@ -1,0 +1,109 @@
+<h1>Today I Learn Validation In Angular Inshallah</h1>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="bg-primary text-center p-2">
+        <h2>Now I Learn Angular Template Driven Form</h2>
+      </div>
+      <form #newForm="ngForm" (ngSubmit)="save(newForm)" novalidate>
+        <hr />
+        {{ newForm.value | json }}
+        <hr />
+        {{ newForm.value | json }}
+        <hr />
+        <div class="form-group">
+          <label>Enter Name</label>
+          <input
+            type="text"
+            value="Name"
+            name="name"
+            #name="ngModel"
+            required
+            class="form-control"
+            [class.is-invalid]="name.touched && name.invalid"
+            placeholder="Enter Name"
+            ngModel
+          />
+        </div>
+        <div class="alter alter-danger" *ngIf="name.touched && name.invalid">
+          <div *ngIf="name.errors && name.errors['required']">
+            Name is Required
+          </div>
+          <div *ngIf="name.errors && name.errors['minlength']">
+            Name Must be Five Charaters
+          </div>
+          <div *ngIf="name.errors && name.errors['maxlength']">
+            Name Must be 10 Charaters
+          </div>
+        </div>
+        <!-- Dirty = {{ name.dirty }}
+        <br />
+        Pristine = {{ name.pristine }} -->
+        <!-- Valid = {{ name.valid }}
+        <br />
+        InValid = {{ name.invalid }} -->
+        <!-- Touched = {{ name.touched }}
+        <br />
+        Un-Touched = {{ name.untouched }} -->
+        <div class="form-group">
+          <label>Enter Age</label>
+          <input
+            type="number"
+            min="22"
+            max="44"
+            name="age"
+            class="form-control"
+            placeholder="Enter Age"
+            ngModel
+            required
+            #age="ngModel"
+            [class.is-invalid]="age.touched && age.invalid"
+            minlength="5"
+            maxlength="10"
+          />
+        </div>
+        <div class="alter alter-danger" *ngIf="age.touched && age.invalid">
+          <div *ngIf="age.errors && age.errors['required']">
+            Age is Required
+          </div>
+          <div *ngIf="age.errors && age.errors['min']">Min age must be 22</div>
+          <div *ngIf="age.errors && age.errors['max']">Max age must be 44</div>
+        </div>
+
+        <div class="form-group">
+          <label>Enter Email</label>
+          <input
+            type="email"
+            name="email"
+            class="form-control"
+            placeholder="Enter Email"
+            ngModel
+            required
+            #email="ngModel"
+            emai
+            required
+            [class.is-invalid]="email.touched && email.invalid"
+          />
+        </div>
+        <div class="alter alter-danger" *ngIf="email.touched && email.invalid">
+          <div *ngIf="email.errors && email.errors['required']">
+            Email is Required
+          </div>
+          <div *ngIf="email.errors && email.errors['required']">
+            Email is not valid please write valid Email
+          </div>
+        </div>
+        <div class="d-grid mt-2 g-1">
+          <input
+            type="submit"
+            disabled
+            value="Submit"
+            class="btn btn-primary"
+            [class.disabled]="newForm.form.invalid"
+          />
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

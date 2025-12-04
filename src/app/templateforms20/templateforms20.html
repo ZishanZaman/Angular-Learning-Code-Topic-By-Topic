@@ -1,0 +1,52 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="bg-primary text-center p-2">
+        <h2>Now I Learn Angular Template Driven Form</h2>
+      </div>
+      <form #newForm="ngForm" (ngSubmit)="save(newForm.value)">
+        <hr />
+        {{ newForm.value | json }}
+        <hr />
+        {{ std | json }}
+        <hr />
+        <div class="form-group">
+          <label>Enter Name</label>
+          <input
+            type="text"
+            name="name"
+            class="form-control"
+            [(ngModel)]="std.name"
+            placeholder="Enter Name"
+            ngModel
+          />
+        </div>
+        <div class="form-group">
+          <label>Enter Age</label>
+          <input
+            type="number"
+            name="age"
+            class="form-control"
+            [(ngModel)]="std.age"
+            placeholder="Enter Age"
+            ngModel
+          />
+        </div>
+        <div class="form-group">
+          <label>Enter Email</label>
+          <input
+            type="email"
+            name="email"
+            class="form-control"
+            [(ngModel)]="std.email"
+            placeholder="Enter Email"
+            ngModel
+          />
+        </div>
+        <div class="d-grid mt-2 g-1">
+          <input type="submit" value="Submit" class="btn btn-primary" />
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

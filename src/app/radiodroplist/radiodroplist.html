@@ -1,0 +1,95 @@
+<div class="container">
+  <div class="form-group">
+    <h1>To Night I Lear Radio Button and Drop Down List</h1>
+    <label for="">Gender</label>
+    <div class="form-check">
+      <input
+        type="radio"
+        required
+        #gender="ngModel"
+        ngModel
+        [(ngModel)]="checkMe"
+        name="gender"
+        value="Male"
+        class="form-check-input"
+      />
+      <label for="">Male</label>
+    </div>
+
+    <div class="form-check">
+      <input
+        type="radio"
+        class="form-check-input"
+        value="Female"
+        required
+        #gender="ngModel"
+        ngModel
+        [(ngModel)]="checkMe"
+        name="gender"
+        id=""
+      />
+      <label for="">Female</label>
+    </div>
+
+    <div class="from-group">
+      <label for="">Country</label>
+      <select
+        name="country"
+        required
+        #country="ngModel"
+        ngModel
+        [(ngModel)]="country"
+        id=""
+        class="form-control"
+        [class.is.invalid]="country.touched && country.invalid"
+      >
+        <option value="" selected>Select</option>
+        <option value="Iraq">Iraq</option>
+        <option value="Iran">Iran</option>
+        <option value="Pakistan">Pakistan</option>
+      </select>
+    </div>
+    <div class="alter alter-danger" *ngIf="country.touched && country.invalid">
+      <div *ngIf="country.errors && country.errors['required']">
+        One Cuntory Must be Selected
+      </div>
+    </div>
+    <br />
+    <div class="form-check">
+      <input
+        type="checkbox"
+        class="form-check-input"
+        required
+        name="accept"
+        #accept="ngModel"
+        ngModel
+        [(ngModel)]="checkMe"
+        id=""
+      />
+      <label for="">I Accept Terms and Conditions</label>
+    </div>
+    <br />
+    <Label>Select Hobbies</Label>
+    <div class="form-check">
+      <input type="checkbox" name="hobbies" value="singing" id="" />
+      <label for="">Singing</label>
+    </div>
+    <div class="form-check">
+      <input type="checkbox" name="hobbies" value="dancing" id="" />
+      <label for="">Dancing</label>
+    </div>
+    <div class="form-check">
+      <input type="checkbox" name="hobbies" value="reading" id="" />
+      <label for="">Reading</label>
+    </div>
+    <br />
+    <button
+      type="submit"
+      class="btn btn-primary"
+      value="Submit"
+      (submit)="save()"
+    >
+      Save
+    </button>
+  </div>
+</div>
